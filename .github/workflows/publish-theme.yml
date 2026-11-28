@@ -1,0 +1,55 @@
+name: Publish Approved Theme to Catalog
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  publish:
+    if: |
+      (contains(github.event.issue.labels.*.name, 'theme-submission') || startsWith(github.event.issue.title, '[Тема]')) &&
+      (github.event.issue.user.login == 'Zempi1' || contains(github.event.issue.labels.*.name, 'approved'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Parse submission and update catalog
+        id: publish
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_STATE: ${{ github.event.issue.state }}
+        run: python .github/scripts/publish_theme.py
+
+      - name: Commit and push catalog update
+        if: steps.publish.outputs.published == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add themes-catalog.json presets/ previews/
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish community theme #${{ github.event.issue.number }}: ${{ steps.publish.outputs.theme_id }}"
+            git push origin main
+          fi
+
+      - name: Comment and close issue
+        if: steps.publish.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue comment "${{ github.event.issue.number }}" --body "✅ Тема **${{ steps.publish.outputs.theme_name }}** (\`${{ steps.publish.outputs.theme_id }}\`) автоматически добавлена в каталог! Нажмите **Обновить с GitHub** в Zempi Optimization (обновление кэша GitHub обычно занимает 1–5 минут)."
+          gh issue close "${{ github.event.issue.number }}" --reason completed
