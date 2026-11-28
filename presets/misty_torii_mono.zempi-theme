@@ -1,0 +1,21 @@
+{
+    "formatVersion":  1,
+    "name":  "РўСѓРјР°РЅРЅС‹Р№ РўРѕСЂРёР№",
+    "author":  "Zempi",
+    "themeId":  "silver_frost",
+    "backgroundPreset":  "torii_bw",
+    "backgroundFitMode":  "Fill",
+    "fontFamilyName":  "Segoe UI",
+    "glassOpacity":  0.78,
+    "backgroundDim":  0.40,
+    "pureTransparentMode":  false,
+    "autoMatchTheme":  false,
+    "syncThemeWithWindows":  false,
+    "soundMode":  "All",
+    "soundVolume":  0.60,
+    "enablePhotoLiveEffect":  true,
+    "pauseAnimationInTray":  true,
+    "autoPauseLiveInGame":  true,
+    "animationQuality":  "Native",
+    "animationFps":  30
+}

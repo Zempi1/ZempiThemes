@@ -1,0 +1,21 @@
+{
+    "formatVersion":  1,
+    "name":  "Р§РёСЃС‚С‹Р№ Р”РµРЅСЊ",
+    "author":  "Zempi",
+    "themeId":  "light_white",
+    "backgroundPreset":  "none",
+    "backgroundFitMode":  "Fill",
+    "fontFamilyName":  "Segoe UI Variable Display",
+    "glassOpacity":  0.92,
+    "backgroundDim":  0.12,
+    "pureTransparentMode":  false,
+    "autoMatchTheme":  false,
+    "syncThemeWithWindows":  false,
+    "soundMode":  "All",
+    "soundVolume":  0.55,
+    "enablePhotoLiveEffect":  false,
+    "pauseAnimationInTray":  true,
+    "autoPauseLiveInGame":  true,
+    "animationQuality":  "1080p",
+    "animationFps":  30
+}

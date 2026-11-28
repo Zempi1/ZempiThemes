@@ -1,0 +1,21 @@
+{
+    "formatVersion":  1,
+    "name":  "РђР»С‹Р№ Р’Р·РіР»СЏРґ LIVE",
+    "author":  "Zempi",
+    "themeId":  "crimson",
+    "backgroundPreset":  "live_scarlet_girl",
+    "backgroundFitMode":  "Fill",
+    "fontFamilyName":  "Bahnschrift",
+    "glassOpacity":  0.80,
+    "backgroundDim":  0.36,
+    "pureTransparentMode":  false,
+    "autoMatchTheme":  false,
+    "syncThemeWithWindows":  false,
+    "soundMode":  "All",
+    "soundVolume":  0.65,
+    "enablePhotoLiveEffect":  true,
+    "pauseAnimationInTray":  true,
+    "autoPauseLiveInGame":  true,
+    "animationQuality":  "Native",
+    "animationFps":  30
+}

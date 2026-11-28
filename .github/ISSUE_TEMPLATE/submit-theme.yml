@@ -1,0 +1,41 @@
+name: Поделиться темой в каталог Zempi
+description: Предложите свою готовую тему (цвета, шрифт, стекло, звуки), чтобы она появилась у всех пользователей в Zempi Optimization
+title: "[Тема] "
+labels: ["theme-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за желание поделиться темой!
+        Просто скопируйте короткий код `ZEMPI1:...` в **Zempi Optimization -> Темы -> Обмен темами и каталог сообщества** (кнопка **Выложить свою тему** делает это автоматически) и вставьте ниже.
+  - type: input
+    id: theme_name
+    attributes:
+      label: Название темы
+      description: Как тема будет называться в каталоге приложения
+      placeholder: Например, Алый Обсидиан Pro
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Ник автора
+      placeholder: Например, Zempi
+    validations:
+      required: true
+  - type: input
+    id: description
+    attributes:
+      label: Короткое описание
+      description: 1-2 фразы о стиле, цветах и шрифте
+      placeholder: Строгий тёмный стиль со сбалансированным звуком и стеклом
+    validations:
+      required: true
+  - type: textarea
+    id: preset_data
+    attributes:
+      label: Код темы (ZEMPI1:...) или содержимое файла .zempi-theme
+      description: Вставьте сюда скопированный код ZEMPI1:... или JSON из экспорта
+      placeholder: ZEMPI1:...
+    validations:
+      required: true

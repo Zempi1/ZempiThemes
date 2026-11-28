@@ -1,0 +1,21 @@
+{
+    "formatVersion":  1,
+    "name":  "РљСЂРёСЃС‚Р°Р»СЊРЅРѕРµ РЎС‚РµРєР»Рѕ",
+    "author":  "Zempi",
+    "themeId":  "obsidian_bw",
+    "backgroundPreset":  "transparent_glass",
+    "backgroundFitMode":  "Fill",
+    "fontFamilyName":  "Segoe UI",
+    "glassOpacity":  0.72,
+    "backgroundDim":  0.00,
+    "pureTransparentMode":  true,
+    "autoMatchTheme":  false,
+    "syncThemeWithWindows":  false,
+    "soundMode":  "WarningsOnly",
+    "soundVolume":  0.50,
+    "enablePhotoLiveEffect":  false,
+    "pauseAnimationInTray":  true,
+    "autoPauseLiveInGame":  true,
+    "animationQuality":  "1080p",
+    "animationFps":  30
+}
