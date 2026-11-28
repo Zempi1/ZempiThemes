@@ -1,41 +1,40 @@
-name: Поделиться темой в каталог Zempi
-description: Предложите свою готовую тему (цвета, шрифт, стекло, звуки), чтобы она появилась у всех пользователей в Zempi Optimization
+name: Выложить тему Zempi в каталог
+description: Поделитесь своим файлом .zempi (с картинкой, цветами, шрифтом и звуками) или коротким кодом
 title: "[Тема] "
 labels: ["theme-submission"]
 body:
   - type: markdown
     attributes:
       value: |
-        Спасибо за желание поделиться темой!
-        Просто скопируйте короткий код `ZEMPI1:...` в **Zempi Optimization -> Темы -> Обмен темами и каталог сообщества** (кнопка **Выложить свою тему** делает это автоматически) и вставьте ниже.
+        Чтобы другие пользователи увидели вашу тему и её картинку в каталоге:
+        1. Нажмите в программе **Экспорт (.zempi)** — сохранится файл со всеми настройками и вашим фоном.
+        2. Перетащите этот `.zempi` файл (и при желании скриншот) прямо в поле ниже **или** вставьте короткий код `ZEMPI1:...`.
+        3. После проверки тема будет добавлена в общий каталог `themes-catalog.json`.
   - type: input
     id: theme_name
     attributes:
       label: Название темы
-      description: Как тема будет называться в каталоге приложения
-      placeholder: Например, Алый Обсидиан Pro
+      placeholder: Например, Алый Обсидиан
     validations:
       required: true
   - type: input
     id: author
     attributes:
-      label: Ник автора
-      placeholder: Например, Zempi
+      label: Ваш ник
+      placeholder: Zempi
     validations:
       required: true
   - type: input
     id: description
     attributes:
       label: Короткое описание
-      description: 1-2 фразы о стиле, цветах и шрифте
-      placeholder: Строгий тёмный стиль со сбалансированным звуком и стеклом
+      placeholder: Цвета, фон, шрифт и настроение темы
     validations:
       required: true
   - type: textarea
     id: preset_data
     attributes:
-      label: Код темы (ZEMPI1:...) или содержимое файла .zempi-theme
-      description: Вставьте сюда скопированный код ZEMPI1:... или JSON из экспорта
-      placeholder: ZEMPI1:...
+      label: Файл .zempi (перетащите сюда), скриншот или код ZEMPI1:...
+      placeholder: Перетащите файл Zempi_...zempi и/или вставьте код ZEMPI1:...
     validations:
       required: true
