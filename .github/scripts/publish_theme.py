@@ -185,28 +185,41 @@ def main() -> int:
     Path('presets').mkdir(exist_ok=True)
     Path('previews').mkdir(exist_ok=True)
 
-    # Save preview image if embedded base64 or attached screenshot
+    # Save preview image from explicit previewImageBase64, embedded image base64, or attached screenshot
     preview_url = None
-    b64_img = pkg.get('customWallpaperBase64')
-    ext = (pkg.get('customWallpaperExtension') or '.png').lower()
-    if b64_img and ext in ('.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp'):
+    b64_preview = pkg.get('previewImageBase64')
+    preview_ext = (pkg.get('previewImageExtension') or '.jpg').lower()
+    if b64_preview and preview_ext in ('.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp'):
         try:
-            img_bytes = base64.b64decode(b64_img)
-            preview_path = Path('previews') / f'{theme_id}{ext}'
+            img_bytes = base64.b64decode(b64_preview)
+            preview_path = Path('previews') / f'{theme_id}{preview_ext}'
             preview_path.write_bytes(img_bytes)
-            preview_url = f'https://raw.githubusercontent.com/{repo}/main/previews/{theme_id}{ext}'
+            preview_url = f'https://raw.githubusercontent.com/{repo}/main/previews/{theme_id}{preview_ext}'
         except Exception:
             preview_url = None
+
+    if not preview_url:
+        b64_img = pkg.get('customWallpaperBase64')
+        ext = (pkg.get('customWallpaperExtension') or '.png').lower()
+        if b64_img and ext in ('.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp'):
+            try:
+                img_bytes = base64.b64decode(b64_img)
+                preview_path = Path('previews') / f'{theme_id}{ext}'
+                preview_path.write_bytes(img_bytes)
+                preview_url = f'https://raw.githubusercontent.com/{repo}/main/previews/{theme_id}{ext}'
+            except Exception:
+                preview_url = None
 
     if not preview_url:
         attached_img_url = extract_preview_url(body)
         if attached_img_url:
             try:
                 img_bytes, ctype = download_url(attached_img_url)
-                img_ext = MIME_TO_EXT.get(ctype, '.png')
-                preview_path = Path('previews') / f'{theme_id}{img_ext}'
-                preview_path.write_bytes(img_bytes)
-                preview_url = f'https://raw.githubusercontent.com/{repo}/main/previews/{theme_id}{img_ext}'
+                if ctype.startswith('image/'):
+                    img_ext = MIME_TO_EXT.get(ctype, '.png')
+                    preview_path = Path('previews') / f'{theme_id}{img_ext}'
+                    preview_path.write_bytes(img_bytes)
+                    preview_url = f'https://raw.githubusercontent.com/{repo}/main/previews/{theme_id}{img_ext}'
             except Exception:
                 preview_url = None
 

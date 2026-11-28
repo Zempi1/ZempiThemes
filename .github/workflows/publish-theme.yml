@@ -4,6 +4,10 @@ on:
   issues:
     types: [opened, edited, labeled]
 
+concurrency:
+  group: publish-catalog-${{ github.repository }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
   issues: write
@@ -43,6 +47,7 @@ jobs:
           git add themes-catalog.json presets/ previews/
           if ! git diff --cached --quiet; then
             git commit -m "Publish community theme #${{ github.event.issue.number }}: ${{ steps.publish.outputs.theme_id }}"
+            git pull --rebase origin main
             git push origin main
           fi
 
@@ -51,5 +56,5 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh issue comment "${{ github.event.issue.number }}" --body "✅ Тема **${{ steps.publish.outputs.theme_name }}** (\`${{ steps.publish.outputs.theme_id }}\`) автоматически добавлена в каталог! Нажмите **Обновить с GitHub** в Zempi Optimization (обновление кэша GitHub обычно занимает 1–5 минут)."
+          gh issue comment "${{ github.event.issue.number }}" --body "✅ Тема **${{ steps.publish.outputs.theme_name }}** (\`${{ steps.publish.outputs.theme_id }}\`) автоматически добавлена в каталог! Нажмите **Обновить с GitHub** в Zempi Optimization — она появится сразу."
           gh issue close "${{ github.event.issue.number }}" --reason completed
