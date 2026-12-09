@@ -1,6 +1,6 @@
 {
   "catalogVersion": 2,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-09",
   "themes": [
     {
       "id": "obsidian_minimal",
@@ -134,6 +134,30 @@
       "animationQuality": "1080p",
       "animationFps": 30,
       "presetUrl": "https://raw.githubusercontent.com/Zempi1/ZempiThemes/main/presets/Zempi_sakura_steklo_3.zempi.json"
+    },
+    {
+      "id": "zelenyy_veter_4",
+      "name": "зеленый ветер",
+      "author": "Zempi",
+      "description": "парень с катаной стоит в поле",
+      "themeId": "obsidian_bw",
+      "backgroundPreset": "custom",
+      "backgroundFitMode": "Fill",
+      "fontFamilyName": "Segoe UI",
+      "glassOpacity": 0.72,
+      "backgroundDim": 0,
+      "pureTransparentMode": true,
+      "autoMatchTheme": false,
+      "syncThemeWithWindows": false,
+      "soundMode": "All",
+      "soundVolume": 0.25,
+      "enablePhotoLiveEffect": false,
+      "pauseAnimationInTray": true,
+      "autoPauseLiveInGame": true,
+      "animationQuality": "1080p",
+      "animationFps": 30,
+      "presetUrl": "https://raw.githubusercontent.com/Zempi1/ZempiThemes/main/presets/Zempi_zelenyy_veter_4.zempi.json",
+      "previewImageUrl": "https://raw.githubusercontent.com/Zempi1/ZempiThemes/main/previews/zelenyy_veter_4.jpg"
     }
   ]
 }
