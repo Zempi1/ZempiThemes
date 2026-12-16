@@ -1,6 +1,6 @@
 {
   "catalogVersion": 2,
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-16",
   "themes": [
     {
       "id": "obsidian_minimal",
@@ -22,7 +22,8 @@
       "pauseAnimationInTray": true,
       "autoPauseLiveInGame": true,
       "animationQuality": "1080p",
-      "animationFps": 30
+      "animationFps": 30,
+      "presetUrl": "https://raw.githubusercontent.com/Zempi1/ZempiThemes/main/themes/obsidian_minimal/theme.zempi.json"
     },
     {
       "id": "pure_daylight",
@@ -44,7 +45,8 @@
       "pauseAnimationInTray": true,
       "autoPauseLiveInGame": true,
       "animationQuality": "1080p",
-      "animationFps": 30
+      "animationFps": 30,
+      "presetUrl": "https://raw.githubusercontent.com/Zempi1/ZempiThemes/main/themes/pure_daylight/theme.zempi.json"
     },
     {
       "id": "crystal_glass",
@@ -66,7 +68,8 @@
       "pauseAnimationInTray": true,
       "autoPauseLiveInGame": true,
       "animationQuality": "1080p",
-      "animationFps": 30
+      "animationFps": 30,
+      "presetUrl": "https://raw.githubusercontent.com/Zempi1/ZempiThemes/main/themes/crystal_glass/theme.zempi.json"
     },
     {
       "id": "scarlet_live_pro",
@@ -88,7 +91,8 @@
       "pauseAnimationInTray": true,
       "autoPauseLiveInGame": true,
       "animationQuality": "Native",
-      "animationFps": 30
+      "animationFps": 30,
+      "presetUrl": "https://raw.githubusercontent.com/Zempi1/ZempiThemes/main/themes/scarlet_live_pro/theme.zempi.json"
     },
     {
       "id": "misty_torii_mono",
@@ -110,7 +114,8 @@
       "pauseAnimationInTray": true,
       "autoPauseLiveInGame": true,
       "animationQuality": "Native",
-      "animationFps": 30
+      "animationFps": 30,
+      "presetUrl": "https://raw.githubusercontent.com/Zempi1/ZempiThemes/main/themes/misty_torii_mono/theme.zempi.json"
     },
     {
       "id": "sakura_steklo_3",
@@ -133,7 +138,8 @@
       "autoPauseLiveInGame": true,
       "animationQuality": "1080p",
       "animationFps": 30,
-      "presetUrl": "https://raw.githubusercontent.com/Zempi1/ZempiThemes/main/presets/Zempi_sakura_steklo_3.zempi.json"
+      "presetUrl": "https://raw.githubusercontent.com/Zempi1/ZempiThemes/main/themes/sakura_steklo_3/theme.zempi.json",
+      "previewImageUrl": "https://raw.githubusercontent.com/Zempi1/ZempiThemes/main/themes/sakura_steklo_3/preview.jpg"
     },
     {
       "id": "zelenyy_veter_4",
@@ -156,8 +162,8 @@
       "autoPauseLiveInGame": true,
       "animationQuality": "1080p",
       "animationFps": 30,
-      "presetUrl": "https://raw.githubusercontent.com/Zempi1/ZempiThemes/main/presets/Zempi_zelenyy_veter_4.zempi.json",
-      "previewImageUrl": "https://raw.githubusercontent.com/Zempi1/ZempiThemes/main/previews/zelenyy_veter_4.jpg"
+      "presetUrl": "https://raw.githubusercontent.com/Zempi1/ZempiThemes/main/themes/zelenyy_veter_4/theme.zempi.json",
+      "previewImageUrl": "https://raw.githubusercontent.com/Zempi1/ZempiThemes/main/themes/zelenyy_veter_4/preview.jpg"
     }
   ]
 }

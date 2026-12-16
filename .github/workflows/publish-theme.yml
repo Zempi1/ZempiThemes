@@ -29,12 +29,16 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install Pillow for image pixel analysis
+        run: python -m pip install --quiet pillow
+
       - name: Parse submission and update catalog
         id: publish
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           ISSUE_USER: ${{ github.event.issue.user.login }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_STATE: ${{ github.event.issue.state }}
         run: python .github/scripts/publish_theme.py
@@ -44,7 +48,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add themes-catalog.json presets/ previews/
+          git add themes-catalog.json themes/ README.md
           if ! git diff --cached --quiet; then
             git commit -m "Publish community theme #${{ github.event.issue.number }}: ${{ steps.publish.outputs.theme_id }}"
             git pull --rebase origin main
@@ -56,5 +60,5 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh issue comment "${{ github.event.issue.number }}" --body "✅ Тема **${{ steps.publish.outputs.theme_name }}** (\`${{ steps.publish.outputs.theme_id }}\`) автоматически добавлена в каталог! Нажмите **Обновить с GitHub** в Zempi Optimization — она появится сразу."
+          gh issue comment "${{ github.event.issue.number }}" --body "✅ Тема **${{ steps.publish.outputs.theme_name }}** (\`${{ steps.publish.outputs.theme_id }}\`) автоматически добавлена в \`themes/${{ steps.publish.outputs.theme_id }}/\` и \`themes-catalog.json\`! Нажмите **Обновить с GitHub** в Zempi Optimization — она появится сразу."
           gh issue close "${{ github.event.issue.number }}" --reason completed

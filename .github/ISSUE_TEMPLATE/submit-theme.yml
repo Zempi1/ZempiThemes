@@ -1,41 +1,40 @@
 name: Выложить тему Zempi в каталог
-description: Поделитесь своей темой — после подтверждения она автоматически появится у всех в приложении
+description: Поделитесь своей темой или фоном — бот сам проанализирует картинку, сгенерирует описание и добавит тему в каталог
 title: "[Тема] "
 labels: ["theme-submission"]
 body:
   - type: markdown
     attributes:
       value: |
-        ### Как выложить свою тему (2 шага):
-        1. Нажмите в программе **Экспорт (.zempi.json)** — сохранится файл `Zempi_....zempi.json` (внутри уже есть цвета, шрифт, звуки и ваше фото!). **GitHub принимает `.zempi.json` напрямую** (а расширение `.zempi` без `.json` не пропускает).
-        2. Перетащите этот файл `.zempi.json` (и при желании картинку-скриншот `.png`/`.jpg`) в нижнее поле **или** вставьте туда короткий код `ZEMPI1:...`.
-
-        *Заявки от владельца публикуются автоматически за ~20 секунд. Заявки от остальных пользователей публикуются автоматически сразу после того, как владелец поставит метку `approved`.*
+        ### Добавить тему в 1 шаг:
+        1. Перетащите в нижнее поле **файл `.zempi.json`** (из кнопки **Экспорт** в программе), **просто картинку фона** (`.png` / `.jpg` / `.webp` / `.gif`) **или** вставьте короткий код `ZEMPI1:...`.
+        2. Поле **Описание** можно оставить пустым — бот сам проанализирует цвета, яркость и контраст фона и напишет описание.
+        3. Нажмите **Submit new issue** — тема от `Zempi1` появится автоматически за ~20 секунд (от других авторов — после метки `approved`).
   - type: input
     id: theme_name
     attributes:
       label: Название темы
-      placeholder: Например, Алый Обсидиан
+      placeholder: Например, Ночная Сакура (если пусто — возьмём из файла или заголовка)
     validations:
-      required: true
+      required: false
   - type: input
     id: author
     attributes:
       label: Ваш ник
-      placeholder: Zempi
+      placeholder: Zempi (если пусто — возьмём ваш ник на GitHub)
     validations:
-      required: true
+      required: false
   - type: input
     id: description
     attributes:
-      label: Короткое описание
-      placeholder: Цвета, фон, шрифт и настроение темы
+      label: Короткое описание (необязательно)
+      placeholder: Оставьте пустым — бот сам опишет цвета и стиль фона
     validations:
-      required: true
+      required: false
   - type: textarea
     id: preset_data
     attributes:
-      label: Код ZEMPI1:... или перетащите сюда файл .zempi.json + картинку
-      placeholder: Перетащите файл Zempi_....zempi.json (и скриншот) или вставьте код ZEMPI1:...
+      label: Перетащите .zempi.json или картинку фона (или вставьте код ZEMPI1:...)
+      placeholder: Перетащите сюда файл Zempi_....zempi.json, картинку (.png/.jpg/.webp/.gif) или вставьте код ZEMPI1:...
     validations:
       required: true
